@@ -2,6 +2,10 @@ import { useRef } from 'react'
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, ArrowRight, Menu, X, FileText, Workflow, Users, Building2, Presentation, BriefcaseBusiness, Github, Linkedin, Mail, Sparkles, Check, Layers3, Command, ChevronUp } from 'lucide-react'
 import { useState, useEffect } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import AOS from 'aos'
+import 'aos/dist/aos.css'
 
 const services = [
   { n:'01', icon:FileText, title:'Business Documentation', text:'Clear, structured documents for business communication, planning and administration.', items:['Proposals and reports','Project documentation','Internal documents and templates','Executive summaries and forms'] },
@@ -31,6 +35,7 @@ const reveal = { hidden:{opacity:0,y:34}, visible:{opacity:1,y:0,transition:{dur
 function SectionTitle({eyebrow,title,accent,children}) { return <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true,amount:.2}} className="mb-14"><p className="eyebrow">{eyebrow}</p><h2 className="section-title">{title} <em>{accent}</em></h2>{children&&<p className="mt-5 max-w-2xl text-slate-400 leading-7">{children}</p>}</motion.div> }
 function App(){
  const [menu,setMenu]=useState(false)
+ const motionRoot=useRef(null)
  const hero=useRef(null)
  const {scrollYProgress}=useScroll({target:hero,offset:['start start','end start']})
  const yBack=useTransform(scrollYProgress,[0,1],[0,170])
@@ -41,8 +46,26 @@ function App(){
  const smoothArt=useSpring(yArt,{stiffness:65,damping:22})
  const [showTop,setShowTop]=useState(false)
  useEffect(()=>{const fn=()=>setShowTop(window.scrollY>650);window.addEventListener('scroll',fn,{passive:true});return()=>window.removeEventListener('scroll',fn)},[])
+ useEffect(()=>{
+  gsap.registerPlugin(ScrollTrigger)
+  const root=motionRoot.current
+  if(!root) return
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  AOS.init({duration:850,easing:'ease-out-cubic',once:true,offset:70,disable:reduced})
+  const ctx=gsap.context(()=>{
+   if(!reduced){
+    gsap.fromTo('.hero-content',{autoAlpha:0,y:42},{autoAlpha:1,y:0,duration:1.05,ease:'power3.out',delay:.12})
+    gsap.fromTo('.hero-visual',{autoAlpha:0,x:48,rotateY:-9,scale:.96},{autoAlpha:1,x:0,rotateY:0,scale:1,duration:1.25,ease:'power3.out',delay:.28})
+    gsap.fromTo('.hero-scroll',{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.7,delay:.85,ease:'power2.out'})
+    gsap.utils.toArray('.project-art').forEach((element)=>gsap.fromTo(element,{clipPath:'inset(0 0 0 12%)',scale:.96},{clipPath:'inset(0 0 0 0%)',scale:1,duration:1.1,ease:'power2.out',scrollTrigger:{trigger:element,start:'top 84%',once:true}}))
+    gsap.utils.toArray('.tool-list > div').forEach((element,index)=>gsap.fromTo(element,{autoAlpha:0,x:24},{autoAlpha:1,x:0,duration:.65,delay:index*.08,ease:'power2.out',scrollTrigger:{trigger:element,start:'top 92%',once:true}}))
+   }
+  },root)
+  AOS.refresh()
+  return ()=>{ctx.revert();AOS.refreshHard();ScrollTrigger.getAll().forEach(trigger=>trigger.kill())}
+ },[])
  const close=()=>setMenu(false)
- return <div className="min-h-screen overflow-hidden bg-[#080f1b] text-slate-100">
+ return <div ref={motionRoot} className="min-h-screen overflow-hidden bg-[#080f1b] text-slate-100">
   <motion.div className="scroll-line" style={{scaleX:scrollYProgress}} />
   <header className="site-header"><a href="#home" className="brand">JJ<span>.</span></a><button className="mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation">{menu?<X/>:<Menu/>}</button><nav className={menu?'nav-links open':'nav-links'}>{[['About','#about'],['Services','#services'],['Work','#work'],['Process','#process']].map(([label,href])=><a key={href} href={href} onClick={close}>{label}</a>)}<a href="#contact" className="nav-contact" onClick={close}>Let's talk <ArrowUpRight size={15}/></a></nav></header>
   <main>
@@ -63,8 +86,8 @@ function App(){
    <section id="services" className="section-wrap services-section"><SectionTitle eyebrow="02 / CAPABILITIES" title="What I bring" accent="to the table." >Focused services built around clear deliverables, thoughtful structure and professional presentation.</SectionTitle><div className="service-grid">{services.map((s,i)=><motion.article key={s.n} variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true,amount:.12}} transition={{delay:i*.07}} className={s.featured?'service-card featured':'service-card'}><div className="service-top"><span>{s.n} / SERVICE</span><s.icon size={22}/></div><h3>{s.title}</h3><p>{s.text}</p><ul>{s.items.map(item=><li key={item}><span>↳</span>{item}</li>)}</ul></motion.article>)}</div></section>
    <section id="work" className="section-wrap work-section"><SectionTitle eyebrow="03 / SELECTED CONCEPTS" title="Selected work." accent="Made with intent." >Illustrative portfolio concepts that demonstrate possible deliverables and working methods. These are not presented as paid client engagements.</SectionTitle><div className="project-list">{projects.map((p,i)=><motion.article key={p.n} variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true,amount:.12}} className="project-row"><div className={'project-art '+p.tone}><div className="art-top"><span>JJ. / PORTFOLIO</span><span>{p.n} — 05</span></div><div className="art-main"><small>{p.name}</small><h3>{p.headline}</h3></div><div className="art-bottom"><span>CONCEPT STUDY</span><Layers3 size={17}/></div><div className="art-orb"/></div><div className="project-copy"><p className="eyebrow">{p.type}</p><h3>{p.title}</h3><p>{p.desc}</p><div className="tag-row">{p.tags.map(t=><span key={t}>{t}</span>)}</div><span className="project-index">PROJECT / {p.n}</span></div></motion.article>)}</div><p className="concept-note">Concept note: sample business names and scenarios are fictional or illustrative. Real client details, pricing, claims and business data must be confirmed before publication.</p></section>
    <section id="process" className="process-section"><div className="section-wrap"><SectionTitle eyebrow="04 / THE PROCESS" title="From first brief" accent="to final delivery."/><div className="process-grid">{steps.map(([n,title,desc],i)=><motion.div key={n} variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true,amount:.2}} transition={{delay:i*.06}} className="process-item"><span>{n}</span><div><h3>{title}</h3><p>{desc}</p></div><ArrowUpRight size={17}/></motion.div>)}</div></div></section>
-   <section className="section-wrap toolkit-section"><div><SectionTitle eyebrow="05 / MY TOOLKIT" title="Powered by tools." accent="Guided by thinking."/><p className="toolkit-intro">Digital tools support the workflow. Careful judgment, source validation and attention to detail shape the result.</p></div><div className="tool-list">{tools.map(([name,desc],i)=><div key={name}><span>0{i+1}</span><b>{name}</b><small>{desc}</small></div>)}</div></section>
-   <section id="contact" className="contact-section"><div className="section-wrap contact-inner"><p className="eyebrow">06 / HAVE A PROJECT?</p><h2>Let's make your<br/><span>next idea tangible.</span></h2><p>Tell me what you're building, what you need to communicate, and where you'd like to go next.</p><a className="button-primary" href="mailto:?subject=Business%20Documentation%20Project%20Inquiry">Start a conversation <ArrowUpRight size={17}/></a><div className="contact-meta"><span>JOEL JOCOY</span><span>PHILIPPINES · REMOTE WORLDWIDE</span></div><p className="contact-warning">Add your preferred professional email and contact links before sharing this portfolio publicly.</p></div></section>
+   <section className="section-wrap toolkit-section" data-aos="fade-up"><div><SectionTitle eyebrow="05 / MY TOOLKIT" title="Powered by tools." accent="Guided by thinking."/><p className="toolkit-intro">Digital tools support the workflow. Careful judgment, source validation and attention to detail shape the result.</p></div><div className="tool-list">{tools.map(([name,desc],i)=><div key={name}><span>0{i+1}</span><b>{name}</b><small>{desc}</small></div>)}</div></section>
+   <section id="contact" className="contact-section" data-aos="fade-up"><div className="section-wrap contact-inner"><p className="eyebrow">06 / HAVE A PROJECT?</p><h2>Let's make your<br/><span>next idea tangible.</span></h2><p>Tell me what you're building, what you need to communicate, and where you'd like to go next.</p><a className="button-primary" href="mailto:?subject=Business%20Documentation%20Project%20Inquiry">Start a conversation <ArrowUpRight size={17}/></a><div className="contact-meta"><span>JOEL JOCOY</span><span>PHILIPPINES · REMOTE WORLDWIDE</span></div><p className="contact-warning">Add your preferred professional email and contact links before sharing this portfolio publicly.</p></div></section>
   </main>
   <footer className="site-footer"><a href="#home" className="brand">JJ<span>.</span></a><p>© {new Date().getFullYear()} Joel Jocoy · Business Documentation & Development</p><div><a href="https://github.com/" aria-label="GitHub"><Github size={17}/></a><a href="https://www.linkedin.com/" aria-label="LinkedIn"><Linkedin size={17}/></a><a href="mailto:?subject=Portfolio%20Inquiry" aria-label="Email"><Mail size={17}/></a></div></footer>
   <button className={showTop?'back-top show':'back-top'} onClick={()=>window.scrollTo({top:0,behavior:'smooth'})} aria-label="Back to top"><ChevronUp size={18}/></button>
