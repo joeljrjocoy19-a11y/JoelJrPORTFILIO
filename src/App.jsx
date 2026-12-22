@@ -31,7 +31,7 @@ const steps = [
   ['06','Quality review & delivery','Check accuracy, readability, layout and file compatibility before delivery.'],
 ]
 const tools = [['ChatGPT & Claude','Analysis, outlining and drafting support'],['Google Workspace','Client intake, collaboration and file organization'],['Canva','Document and presentation design'],['Google Flow','AI-assisted visual asset creation'],['Word, PowerPoint & WPS','Document and presentation production']]
-const reveal = { hidden:{opacity:0,y:34}, visible:{opacity:1,y:0,transition:{duration:.7,ease:[.2,.75,.2,1]}} }
+const reveal = { hidden:{opacity:0,y:58,rotateX:-5,filter:'blur(8px)'}, visible:{opacity:1,y:0,rotateX:0,filter:'blur(0px)',transition:{duration:.95,ease:[.16,1,.3,1]}} }
 function SectionTitle({eyebrow,title,accent,children}) { return <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true,amount:.2}} className="mb-14"><p className="eyebrow">{eyebrow}</p><h2 className="section-title">{title} <em>{accent}</em></h2>{children&&<p className="mt-5 max-w-2xl text-slate-400 leading-7">{children}</p>}</motion.div> }
 function App(){
  const [menu,setMenu]=useState(false)
@@ -57,6 +57,8 @@ function App(){
     gsap.fromTo('.hero-content',{autoAlpha:0,y:42},{autoAlpha:1,y:0,duration:1.05,ease:'power3.out',delay:.12})
     gsap.fromTo('.hero-visual',{autoAlpha:0,x:48,rotateY:-9,scale:.96},{autoAlpha:1,x:0,rotateY:0,scale:1,duration:1.25,ease:'power3.out',delay:.28})
     gsap.fromTo('.hero-scroll',{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.7,delay:.85,ease:'power2.out'})
+    gsap.utils.toArray('main > section:not(#home)').forEach(section=>gsap.fromTo(section,{autoAlpha:.72,y:85,scale:.975,filter:'blur(7px)',clipPath:'inset(8% 0 8% 0)'},{autoAlpha:1,y:0,scale:1,filter:'blur(0px)',clipPath:'inset(0% 0 0% 0)',duration:1.15,ease:'power3.out',scrollTrigger:{trigger:section,start:'top 88%',end:'top 48%',scrub:0.65,once:true}}))
+    gsap.utils.toArray('.service-card, .process-item').forEach(element=>{const enter=()=>gsap.to(element,{y:-8,rotateX:1.5,duration:.3,ease:'power2.out'});const leave=()=>gsap.to(element,{y:0,rotateX:0,duration:.45,ease:'power3.out'});element.addEventListener('mouseenter',enter);element.addEventListener('mouseleave',leave);})
     gsap.utils.toArray('.project-art').forEach((element)=>gsap.fromTo(element,{clipPath:'inset(0 0 0 12%)',scale:.96},{clipPath:'inset(0 0 0 0%)',scale:1,duration:1.1,ease:'power2.out',scrollTrigger:{trigger:element,start:'top 84%',once:true}}))
     gsap.utils.toArray('.tool-list > div').forEach((element,index)=>gsap.fromTo(element,{autoAlpha:0,x:24},{autoAlpha:1,x:0,duration:.65,delay:index*.08,ease:'power2.out',scrollTrigger:{trigger:element,start:'top 92%',once:true}}))
    }
