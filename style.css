@@ -120,3 +120,14 @@ body{background:#0b121d;color:#e7e4dc}
  .hero-art{height:310px}
  .doc-card{transform:scale(.82) rotateY(-10deg) rotateZ(-4deg)}
 }
+
+
+/* Subtle scroll-linked parallax layers */
+.hero-grain,.hero-copy,.hero-art{will-change:transform}
+.hero-grain,.hero-copy,.hero-art{transform:translate3d(0,var(--parallax-y,0px),0)}
+@media(max-width:850px){
+  .hero-art{--parallax-factor:.09}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-grain,.hero-copy,.hero-art{transform:none!important;will-change:auto}
+}
