@@ -1,26 +1,34 @@
-# Joel Jr. M. Jocoy — Portfolio Website
+# Joel Jocoy — Business Documentation & Development Specialist
 
-A responsive personal portfolio website built with HTML, CSS, and JavaScript.
+Professional portfolio website built with HTML, CSS, and JavaScript.
+
+## Portfolio focus
+- Business documentation
+- Customer experience materials
+- Business operations manuals and SOPs
+- Company profile development
+- Business plan development
+- Corporate presentations
 
 ## Files
-- `index.html` — page content
-- `style.css` — layout, colors, and responsive styling
+- `index.html` — portfolio content and page structure
+- `style.css` — visual design and responsive layout
 - `script.js` — mobile navigation and footer year
-- `profile.jpg` — optional portrait image
 
-## Add your profile photo
-Place your chosen portrait in this folder and rename it exactly `profile.jpg`. The page shows a simple initials placeholder if no photo is present.
+## Important portfolio disclosure
+The five featured projects are illustrative concept samples. Fictional business names and scenarios are used to demonstrate possible deliverables. They are not claims of completed client engagements. Replace or supplement these with genuine work samples as they become available.
 
-## Preview on a phone
-Extract the ZIP, then open `index.html` using a browser or a local HTML preview app.
+## Before sharing publicly
+1. Add a professional email address and preferred contact links to the contact section.
+2. Review every service description to ensure it matches the work you are prepared to deliver.
+3. Add genuine sample documents or presentation previews as they are completed.
+4. Verify any client-provided facts, figures, prices, or claims before publishing them.
 
 ## Publish with GitHub Pages
-1. Create a **public** GitHub repository (for example, `joel-jocoy-portfolio`).
-2. Upload `index.html`, `style.css`, `script.js`, and optionally `profile.jpg` to the repository root.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Choose branch `main` and folder `/(root)`, then save.
-6. Wait for deployment. Your site address will look like `https://YOUR-USERNAME.github.io/joel-jocoy-portfolio/`.
+1. Open repository **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select branch `main` and folder `/(root)`, then save.
+4. Wait for GitHub Pages to finish deploying.
 
-## Privacy note
-This site intentionally leaves out date of birth, religion, civil status, and other personal details that are usually unnecessary on a public portfolio. Consider whether you want your phone number and email visible before publishing.
+The website will be available at:
+`https://joeljrjocoy19-a11y.github.io/JoelJrPORTFILIO/`
