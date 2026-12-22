@@ -1,28 +1,17 @@
 # Joel Jocoy — Business Documentation & Development
 
-A modern, developer-focused personal portfolio built with **React, Vite, Tailwind CSS and Framer Motion**.
+A responsive personal portfolio for Joel Jocoy, built as a self-contained static website and deployed with GitHub Pages.
 
-## Stack
-- React + Vite
-- Tailwind CSS
-- Framer Motion (scroll-linked parallax and reveal transitions)
-- Lucide React icons
-- GitHub Actions deployment to GitHub Pages
+## Website
+https://joeljrjocoy19-a11y.github.io/JoelJrPORTFILIO/
 
-## Run locally
-```bash
-npm install
-npm run dev
-```
+## Deployment
+Every push to `main` triggers GitHub Actions. The workflow copies the self-contained `index.html` into a Pages artifact and deploys it. No Node.js build, package installation, React runtime, or asset path configuration is required.
 
-## Production build
-```bash
-npm run build
-npm run preview
-```
+In repository Settings → Pages, the source should be set to **GitHub Actions**.
 
-## Deploy
-The GitHub Actions workflow in `.github/workflows/deploy.yml` builds the Vite app and deploys `dist` to GitHub Pages whenever changes are pushed to `main`. In repository Settings → Pages, set the source to **GitHub Actions**. The Vite base path is configured for this repository name.
+## Editing
+Edit `index.html`. The page contains its HTML, CSS, and JavaScript in one file to keep deployment simple and reduce the chance of a blank page caused by missing compiled assets.
 
 ## Portfolio disclosure
-The five featured projects are illustrative concept samples, not paid client engagements or claims of completed client work. Add genuine work samples as they become available. Add a professional email address and preferred contact links before sharing publicly.
+The featured projects are illustrative concept samples, not paid client engagements or claims of completed client work. Add a real professional email address and preferred contact links before sharing publicly.
