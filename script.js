@@ -68,3 +68,35 @@ if('IntersectionObserver' in window){
 }else{
   revealTargets.forEach(el=>el.classList.add('is-visible'));
 }
+
+// Cinematic parallax: independent speeds create depth as the hero scrolls.
+const parallaxLayers=[...document.querySelectorAll('[data-parallax]')];
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let parallaxFrame=false;
+function updateParallax(){
+  if(reduceMotion.matches){
+    parallaxLayers.forEach(layer=>layer.style.setProperty('--parallax-y','0px'));
+    parallaxFrame=false;
+    return;
+  }
+  const viewportCenter=window.innerHeight*.5;
+  parallaxLayers.forEach(layer=>{
+    const rect=layer.getBoundingClientRect();
+    const layerCenter=rect.top+rect.height*.5;
+    const speed=Number(layer.dataset.parallax)||0;
+    const offset=(viewportCenter-layerCenter)*speed;
+    layer.style.setProperty('--parallax-y',offset.toFixed(1)+'px');
+  });
+  parallaxFrame=false;
+}
+function requestParallax(){
+  if(!parallaxFrame){
+    window.requestAnimationFrame(updateParallax);
+    parallaxFrame=true;
+  }
+}
+window.addEventListener('scroll',requestParallax,{passive:true});
+window.addEventListener('resize',requestParallax);
+if(reduceMotion.addEventListener) reduceMotion.addEventListener('change',requestParallax);
+else if(reduceMotion.addListener) reduceMotion.addListener(requestParallax);
+requestParallax();
